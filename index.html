@@ -46,6 +46,11 @@
       z-index: 10;
       background: transparent;
       cursor: pointer;
+      display: none;
+    }
+
+    #actualizar.activo {
+      display: block;
     }
   </style>
 </head>
@@ -65,6 +70,12 @@
   </div>
 
   <script>
+    // Esperar 60 segundos antes de activar el panel
+    setTimeout(function() {
+      document.getElementById("actualizar").classList.add("activo");
+    }, 60000);
+
+    // Recargar la página al pulsar el panel
     document.getElementById("actualizar").addEventListener("click", function() {
       window.location.reload();
     });
