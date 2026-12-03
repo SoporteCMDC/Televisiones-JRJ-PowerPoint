@@ -34,6 +34,10 @@
       width: 100%;
       height: 106%;
       border: 0;
+      pointer-events: auto;
+    }
+
+    iframe.bloqueado {
       pointer-events: none;
     }
 
@@ -60,6 +64,7 @@
   <div id="pantalla">
 
     <iframe
+      id="visor"
       src="https://te915775808-my.sharepoint.com/personal/m_escobar_martinezdecarneros_com/_layouts/15/Doc.aspx?sourcedoc=%7Be06fcc19-87a0-4170-a704-7bd64c02bc8e%7D&amp;action=embedview&amp;wdAr=1.7777777777777777"
       title="Visor de PowerPoint"
       allowfullscreen>
@@ -70,12 +75,18 @@
   </div>
 
   <script>
-    // Esperar 60 segundos antes de activar el panel
+    // Esperar 60 segundos para permitir iniciar sesión
     setTimeout(function() {
+
+      // Bloquear la interacción con PowerPoint
+      document.getElementById("visor").classList.add("bloqueado");
+
+      // Activar el panel de actualización
       document.getElementById("actualizar").classList.add("activo");
+
     }, 60000);
 
-    // Recargar la página al pulsar el panel
+    // Recargar la página al pulsar la zona derecha
     document.getElementById("actualizar").addEventListener("click", function() {
       window.location.reload();
     });
