@@ -4,28 +4,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prueba PowerPoint</title>
+  <title>Cartel de televisión</title>
+
   <style>
-    html, body {
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
       width: 100%;
       height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+
+    #pantalla {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
       background: black;
     }
 
     iframe {
+      position: absolute;
+      top: -1%;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: 106%;
       border: 0;
+      pointer-events: none;
+    }
+
+    #actualizar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 25%;
+      height: 100%;
+      z-index: 10;
+      background: transparent;
+      cursor: pointer;
     }
   </style>
 </head>
+
 <body>
 
-  <iframe
-    src="https://te915775808-my.sharepoint.com/personal/m_escobar_martinezdecarneros_com/_layouts/15/Doc.aspx?sourcedoc=%7Be06fcc19-87a0-4170-a704-7bd64c02bc8e%7D&amp;action=embedview&amp;wdAr=1.7777777777777777"
-    allowfullscreen>
-  </iframe>
+  <div id="pantalla">
+
+    <iframe
+      src="https://te915775808-my.sharepoint.com/personal/m_escobar_martinezdecarneros_com/_layouts/15/Doc.aspx?sourcedoc=%7Be06fcc19-87a0-4170-a704-7bd64c02bc8e%7D&amp;action=embedview&amp;wdAr=1.7777777777777777"
+      title="Visor de PowerPoint"
+      allowfullscreen>
+    </iframe>
+
+    <div id="actualizar"></div>
+
+  </div>
+
+  <script>
+    document.getElementById("actualizar").addEventListener("click", function() {
+      window.location.reload();
+    });
+  </script>
 
 </body>
 </html>
